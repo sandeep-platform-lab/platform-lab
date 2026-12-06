@@ -55,7 +55,7 @@ jobs:
 
       - name: JFrog CLI (OIDC, release group)
         id: jfrog
-        uses: jfrog/setup-jfrog-cli@4c2f06da03095113100534a16d58d8a252680949 # v5.3.5
+        uses: jfrog/setup-jfrog-cli@49e6499259d3300095fb184a0f6c137d1d56693b # v5.3.6
         with:
           oidc-provider-name: github-actions
           oidc-audience: jfrog-github
@@ -68,7 +68,7 @@ jobs:
           OIDC_TOKEN: ${{ steps.jfrog.outputs.oidc-token }}
         run: echo "$OIDC_TOKEN" | docker login "$REGISTRY" -u "$OIDC_USER" --password-stdin
 
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           cosign-release: v2.6.5
 
